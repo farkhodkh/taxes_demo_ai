@@ -11,6 +11,10 @@ An AI-powered agent that answers questions about personal income tax (НДФЛ) 
 ✅ **Offline Demo Mode** — Can work without internet using a demonstration corpus  
 ✅ **Transparent Tracing** — All decisions logged with timestamps, tokens, and costs (sensitive data redacted)
 
+### 📊 [View the Demo Page](demo/index.html)
+
+Open the interactive demo to see the agent in action with real examples, performance metrics, and evaluation results.
+
 ## How It Works
 
 The agent follows a 7-step pipeline for each user query:
@@ -117,6 +121,8 @@ python evaluation/run_eval.py --set holdout
 python demo/build_demo.py
 # Outputs: demo/index.html
 ```
+
+**View the generated demo:** [Open demo/index.html in browser](demo/index.html)
 
 ## Demo Page Content
 
