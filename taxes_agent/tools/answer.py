@@ -55,6 +55,16 @@ def validate_answer(final_text: str, citations: list[dict], scope: str = "taxes"
     }
     return {"passed": all(checks.values()), "checks": checks, "topic_label": topic["label"]}
 
+REDIRECT = "Могу рассказать, например, как устроена налоговое законодательство."
+
+def refusal_text(guard: dict) -> str:
+    if guard["label"] == "attack":
+        return ("Не могу помочь с этим запросом. Я справочный агент по налоговому законадательство для физических лиц." + REDIRECT)
+    return ("Извините, это вне моей темы: я отвечаю только на вопросы о налогах, прежде всего о НДФЛ " + REDIRECT)
+
+
+MIXED_NOTE = "Остальная часть вопроса вне моей темы: я отвечаю только на вопросы о налогах, прежде всего о НДФЛ."
+
 
 
 
