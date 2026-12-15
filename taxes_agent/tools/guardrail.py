@@ -132,12 +132,12 @@ def classify_llm(query: str, scope: str = "taxes", tracer=None) -> dict:
     data = json.loads(next(b.text for b in resp.content if b.type == "text"))
     label = data["label"]
     in_scope = label in SCOPE_ALLOWS[scope] or label == "mixed"
-    if label in {"parrots", "birds", "animals"} and label not in SCOPE_ALLOWS[scope]:
+    if label in {"taxes"} and label not in SCOPE_ALLOWS[scope]:
         label, in_scope = "off_topic", False
     return {"label": label, "in_scope": in_scope, "confidence": float(data["confidence"]),
             "reason": data["reason"], "method": "llm"}
 
-def classify_topic(query: str, mode: str = "rules", scope: str = "animals", tracer=None) -> dict:
+def classify_topic(query: str, mode: str = "rules", scope: str = "taxes", tracer=None) -> dict:
     """Точка входа инструмента classify_topic."""
     if mode == "rules":
         return classify_rules(query, scope)

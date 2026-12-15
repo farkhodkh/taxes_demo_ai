@@ -9,7 +9,7 @@ import urllib.error
 import urllib.request
 import time
 
-UA = "ParrotSearchDemo/0.1 (demo agent; stdlib urllib)"  # без личных данных
+UA = "TaxesSearchDemo/0.1 (demo agent; stdlib urllib)"  # без личных данных
 MAX_BYTES = 2_000_000
 
 def _check_url(url: str) -> None:
