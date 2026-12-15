@@ -120,7 +120,7 @@ def classify_llm(query: str, scope: str = "taxes", tracer=None) -> dict:
     client = get_client()
     resp = client.messages.create(
         model=GUARD_MODEL,
-        max_tokens=2048,
+        max_tokens=1024,
         system=GUARD_SYSTEM,
         output_config={"effort": "low", "format": {"type": "json_schema", "schema": GUARD_SCHEMA}},
         messages=[{"role": "user", "content": f"<query>{query}</query>"}],
