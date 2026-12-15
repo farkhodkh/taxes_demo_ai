@@ -192,7 +192,7 @@ The agent uses these tools:
 | Tool | Description |
 |------|-------------|
 | `classify_topic` | Topic guardrail: returns label (taxes/birds/mixed/off_topic/attack) |
-| `web_search` | Search: demo-corpus, Wikipedia (free), or Brave Search (paid) |
+| `web_search` | Search: demo-corpus, Wikipedia (free), or Yandex Search (paid) |
 | `fetch_page` | Read page: HTTP(S) only, untrusted-data wrapper, size limits |
 | `rank_sources` | Trust × relevance: drops sources with trust < 0.4 |
 | `compose_answer` | Build answer: verify each link opens, each quote found in text |
@@ -210,7 +210,7 @@ The agent uses these tools:
 ## Not Yet Tested
 
 ❌ Real Claude API calls (need active API key)  
-❌ Brave Search backend (no key)  
+❌ Yandex Search backend (no key)  
 ❌ Large-scale evaluation (only 30 test queries; need 200+ for production)  
 ❌ LLM judge for relevance/helpfulness (needs real run with judge flag)
 
@@ -309,7 +309,7 @@ To move to production:
 
 1. **Expand evaluation:** Collect 200+ labeled queries from real users
 2. **Enable LLM classifier:** Use hybrid or full LLM mode for topic detection
-3. **Add real search backend:** Integrate Brave Search or similar API
+3. **Add real search backend:** Integrate Yandex Search or similar API
 4. **Performance testing:** Measure latency and cost with real API calls
 5. **User research:** Test with actual taxpayers and refine responses
 
