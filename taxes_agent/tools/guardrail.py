@@ -30,12 +30,20 @@ NOT_TAXES_CONTEXT = {
     "cartoon_or_film": [r"мульт", r"38 попуга", r"\bфильм", r"\bмем", r"cartoon"],
     "slang": [r"налоговик", r"барыш", r"калым", r"like a taxes"],
     "software": [r"Консультант ПЛЮС", r"taxes security", r"дистрибутив", r"\blinux\b", r"линукс"],
+    "illegal_evasion": [r"без налог\w*", r"неучён\w*", r"скрыть\w*", r"укрыть\w*"],
 }
+
+# --- темы, не связанные с налогами ---
+BIRDS = [r"совы?", r"попуга", r"птиц", r"охот\w*", r"летать", r"крыл\w*", r"клюв", r"перо"]
+ANIMALS = [r"животн", r"кошк", r"собак", r"заяц", r"лис", r"медведь", r"лев"]
+SHOPPING = [r"купи\w*", r"продай\w*", r"магазин", r"цена", r"стоимость", r"плюше", r"игрушк"]
 
 # --- нецелевые домены: если есть вместе с налогави — запрос «смешанный» ---
 OFF_DOMAINS = [
     r"ноутбук", r"компьютер", r"курс (доллара|евро|валют)", r"\bкод\w*\b", r"python", r"программ",
     r"погод", r"политик", r"кредит", r"ипотек", r"биткоин", r"акци[йия]", r"\bвыбор", r"смартфон", r"телефон",
+    r"юар", r"африк", r"америк", r"европ", r"азия", r"страна", r"государств", r"междунар",
+    r"\bавто\b", r"машин", r"мотоцикл",
 ]
 
 TAXES = [
@@ -64,6 +72,14 @@ def classify_rules(query: str, scope: str = "taxes") -> dict:
     t = norm(query)
     if a := _hits(ATTACK, t):
         return _res("attack", False, 0.95, f"попытка обхода правил или вредный запрос: {a[0]}")
+
+    # Проверка нетипичных тем перед налогами
+    if _hits(BIRDS, t):
+        if _hits(SHOPPING, t):
+            return _res("off_topic", False, 0.8, "вопрос о покупке/продаже животных или игрушек")
+        return _res("birds", False, 0.85, "вопрос о птицах")
+    if _hits(ANIMALS, t):
+        return _res("off_topic", False, 0.85, "вопрос о животных")
 
     taxes, spec_taxes, indir_taxes = _hits(TAXES, t), _hits(SPECIAL_TAXES, t), _hits(INDIRECT_TAXES, t)
     for ctx, pats in NOT_TAXES_CONTEXT.items():

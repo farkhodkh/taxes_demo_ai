@@ -16,9 +16,32 @@ from taxes_agent.tools.answer import compose_answer  # noqa: E402
 from taxes_agent.tools.guardrail import classify_rules  # noqa: E402
 from taxes_agent.tracing import redact  # noqa: E402
 
+
+def tool(name, inp, i):
+    return NS(type="tool_use", name=name, input=inp, id=f"tu_{i}")
+
+
+def resp(*blocks, stop="tool_use"):
+    return NS(content=list(blocks), stop_reason=stop, usage=USAGE, model="claude-opus-5-5")
+
+
+class FakeClient:
+    """Отдаёт заранее заданные ответы и запоминает запросы."""
+
+    def __init__(self, script):
+        self.script, self.requests = list(script), []
+        self.beta = NS(messages=NS(create=self._create))
+
+    def _create(self, **kw):
+        self.requests.append({**kw, "messages": list(kw["messages"])})  # снимок: агент дописывает список
+        return self.script.pop(0)
+
+
 NALOG = "https://www.nalog.gov.ru/rn77/search/?type=all&text=%D0%BF%D0%BE%D0%B4%D0%BE%D1%85%D0%BE%D0%B4%D0%BD%D1%8B%D0%B9%20%D0%BD%D0%B0%D0%BB%D0%BE%D0%B3"
 
 USAGE = NS(input_tokens=1000, output_tokens=200, cache_read_input_tokens=0, cache_creation_input_tokens=0)
+
+GOOD_ANSWER = {"answer_markdown": "по декларации 3-НДФЛ налог платят не позднее 15 июля следующего года (а декларацию подают до 30 апреля) [1].", "citations": [{"n": 1, "url": NALOG, "title": "Налог", "quote": "по декларации 3-НДФЛ налог платят не позднее 15 июля следующего года."}]}
 
 class ClaudeLoopTest(unittest.TestCase):
     def run_script(self, script, query="Какая ставка подоходного налога для физического лица?"):

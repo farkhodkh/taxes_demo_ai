@@ -3,11 +3,10 @@ from __future__ import annotations
 
 import html
 import os
+import pathlib
 import re
 import urllib.parse
 
-from __future__ import annotations
-import pathlib
 from yandex_ai_studio_sdk import AIStudio
 
 from ..mock_corpus import DOCS
@@ -96,3 +95,15 @@ def yandex_search(query: str, k: int) -> list[dict]:
     return [
         {"url": r["url"], "title": r.get("title", ""), "snippet": html.unescape(re.sub(r"<[^>]+>", "", r.get("description", "")))}
                 for r in search_result[:k]]
+
+def web_search(query: str, max_results: int = 5, backend: str = "wikipedia") -> dict:
+    """Поиск в интернете с поддержкой разных бэкендов."""
+    if backend == "mock":
+        results = search_mock(query, max_results)
+    elif backend == "wikipedia":
+        results = search_wikipedia(query, max_results)
+    elif backend == "yandex":
+        results = yandex_search(query, max_results)
+    else:
+        raise ValueError(f"Неизвестный бэкенд: {backend}")
+    return {"results": results}
