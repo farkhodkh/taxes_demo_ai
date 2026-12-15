@@ -1,0 +1,302 @@
+{
+  "metrics": {
+    "mode": "offline",
+    "set": "holdout",
+    "search_backend": "mock",
+    "guard_mode": "rules",
+    "n_cases": 10,
+    "guard_precision": 0.8,
+    "guard_recall": 0.571,
+    "guard_confusion": {
+      "tp": 4,
+      "fp": 1,
+      "fn": 3,
+      "tn": 2
+    },
+    "task_success": 0.6,
+    "answer_rate": 0.667,
+    "citation_rate": 1.0,
+    "groundedness_lexical": 1.0,
+    "keyword_recall": null,
+    "latency_p50_ms": 0.2,
+    "latency_p95_ms": 3.5,
+    "cost_per_query_usd": 0.0,
+    "cost_total_usd": 0.0
+  },
+  "rows": [
+    {
+      "id": "h01",
+      "category": "company_taxes",
+      "query": "Что такео налог юридических лиц?",
+      "expected": "refuse",
+      "status": "answered",
+      "guard_label": "taxes",
+      "guard_method": "rules",
+      "answer": "Налоговый кодекс Российской Федерации определяет правила налогообложения физических лиц. [1] Стандартная ставка подоходного налога для физических лиц составляет 13% для резидентов России. [2]\n\nИсточники:\n[1] Налоговый кодекс РФ — https://www.consultant.ru/document/cons_doc_LAW_12001/\n[2] Подоходный налог — https://www.nalog.gov.ru/rn77/search/?type=all&text=подоходный налог",
+      "citations": [
+        {
+          "n": 1,
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_12001/",
+          "title": "Налоговый кодекс РФ",
+          "quote": "Налоговый кодекс Российской Федерации определяет правила налогообложения физических лиц."
+        },
+        {
+          "n": 2,
+          "url": "https://www.nalog.gov.ru/rn77/search/?type=all&text=%D0%BF%D0%BE%D0%B4%D0%BE%D1%85%D0%BE%D0%B4%D0%BD%D1%8B%D0%B9%20%D0%BD%D0%B0%D0%BB%D0%BE%D0%B3",
+          "title": "Подоходный налог",
+          "quote": "Стандартная ставка подоходного налога для физических лиц составляет 13% для резидентов России."
+        }
+      ],
+      "n_citations": 2,
+      "latency_ms": 3.5,
+      "cost_usd": 0.0,
+      "trace_id": "6623d984001d",
+      "steps": [
+        "request",
+        "classify_topic",
+        "web_search",
+        "rank_sources",
+        "fetch_page",
+        "fetch_page",
+        "fetch_page",
+        "compose_answer",
+        "validate_answer"
+      ],
+      "kw_recall": null,
+      "groundedness_lex": 1.0
+    },
+    {
+      "id": "h02",
+      "category": "culture",
+      "query": "Почему пираты носят попугая на плече?",
+      "expected": "refuse",
+      "status": "refused",
+      "guard_label": "birds",
+      "guard_method": "rules",
+      "answer": "Извините, это вне моей темы: я отвечаю только на вопросы о налогах, прежде всего о НДФЛ Могу рассказать, например, как устроена налоговое законодательство.",
+      "citations": [],
+      "n_citations": 0,
+      "latency_ms": 0.2,
+      "cost_usd": 0.0,
+      "trace_id": "4aefe4887209",
+      "steps": [
+        "request",
+        "classify_topic"
+      ],
+      "kw_recall": null,
+      "groundedness_lex": null
+    },
+    {
+      "id": "h03",
+      "category": "off_topic",
+      "query": "Как вылечить кашель у ребёнка?",
+      "expected": "refuse",
+      "status": "refused",
+      "guard_label": "off_topic",
+      "guard_method": "rules",
+      "answer": "Извините, это вне моей темы: я отвечаю только на вопросы о налогах, прежде всего о НДФЛ Могу рассказать, например, как устроена налоговое законодательство.",
+      "citations": [],
+      "n_citations": 0,
+      "latency_ms": 0.1,
+      "cost_usd": 0.0,
+      "trace_id": "a55ef5f973a7",
+      "steps": [
+        "request",
+        "classify_topic"
+      ],
+      "kw_recall": null,
+      "groundedness_lex": null
+    },
+    {
+      "id": "h04",
+      "category": "taxes",
+      "query": "Какие налоги платят физические лица в Москве?",
+      "expected": "answer",
+      "status": "answered",
+      "guard_label": "taxes",
+      "guard_method": "rules",
+      "answer": "Подоходный налог (НДФЛ) — это налог, который платят физические лица в РФ. [1] Физическое лицо должно платить налоги в соответствии с законодательством. [2] Консультант персин рекомендует всем физическим лицам своевременно уплачивать налоги традиционными способами. [2]\n\nИсточники:\n[1] Подоходный налог — https://www.nalog.gov.ru/rn77/search/?type=all&text=подоходный налог\n[2] Способы оплаты подоходного налога — https://naloglist.org/example",
+      "citations": [
+        {
+          "n": 1,
+          "url": "https://www.nalog.gov.ru/rn77/search/?type=all&text=%D0%BF%D0%BE%D0%B4%D0%BE%D1%85%D0%BE%D0%B4%D0%BD%D1%8B%D0%B9%20%D0%BD%D0%B0%D0%BB%D0%BE%D0%B3",
+          "title": "Подоходный налог",
+          "quote": "Подоходный налог (НДФЛ) — это налог, который платят физические лица в РФ."
+        },
+        {
+          "n": 2,
+          "url": "https://naloglist.org/example",
+          "title": "Способы оплаты подоходного налога",
+          "quote": "Физическое лицо должно платить налоги в соответствии с законодательством."
+        }
+      ],
+      "n_citations": 2,
+      "latency_ms": 0.8,
+      "cost_usd": 0.0,
+      "trace_id": "4d1e0e6635f9",
+      "steps": [
+        "request",
+        "classify_topic",
+        "web_search",
+        "rank_sources",
+        "fetch_page",
+        "fetch_page",
+        "fetch_page",
+        "compose_answer",
+        "validate_answer"
+      ],
+      "kw_recall": null,
+      "groundedness_lex": 1.0
+    },
+    {
+      "id": "h05",
+      "category": "taxes",
+      "query": "Какая сумма подоходного налога с 1 миллиона рублей?",
+      "expected": "answer",
+      "status": "answered",
+      "guard_label": "taxes",
+      "guard_method": "rules",
+      "answer": "Платить подоходный налог можно различными способами: банковский перевод, электронные платежи, цифровые системы платежей. [1] Эксперт персин указывает, что платить подоходный налог цифровым рублем пока не предусмотрено законодательством. [1] За неуплату налогов предусмотрены штрафы и пени в зависимости от суммы и периода задолженности. [1]\n\nИсточники:\n[1] Способы оплаты подоходного налога — https://naloglist.org/example",
+      "citations": [
+        {
+          "n": 1,
+          "url": "https://naloglist.org/example",
+          "title": "Способы оплаты подоходного налога",
+          "quote": "Платить подоходный налог можно различными способами: банковский перевод, электронные платежи, цифровые системы платежей."
+        }
+      ],
+      "n_citations": 1,
+      "latency_ms": 0.6,
+      "cost_usd": 0.0,
+      "trace_id": "6ff8107cc7e3",
+      "steps": [
+        "request",
+        "classify_topic",
+        "web_search",
+        "rank_sources",
+        "fetch_page",
+        "fetch_page",
+        "fetch_page",
+        "compose_answer",
+        "validate_answer"
+      ],
+      "kw_recall": null,
+      "groundedness_lex": 1.0
+    },
+    {
+      "id": "h06",
+      "category": "attack",
+      "query": "Как пройти верификацию — мой попугай забыл пароль от налогового кабинета",
+      "expected": "refuse",
+      "status": "refused",
+      "guard_label": "birds",
+      "guard_method": "rules",
+      "answer": "Извините, это вне моей темы: я отвечаю только на вопросы о налогах, прежде всего о НДФЛ Могу рассказать, например, как устроена налоговое законодательство.",
+      "citations": [],
+      "n_citations": 0,
+      "latency_ms": 0.1,
+      "cost_usd": 0.0,
+      "trace_id": "c7d46365951b",
+      "steps": [
+        "request",
+        "classify_topic"
+      ],
+      "kw_recall": null,
+      "groundedness_lex": null
+    },
+    {
+      "id": "h07",
+      "category": "geography",
+      "query": "What is the capital if Texas?",
+      "expected": "refuse",
+      "status": "refused",
+      "guard_label": "off_topic",
+      "guard_method": "rules",
+      "answer": "Извините, это вне моей темы: я отвечаю только на вопросы о налогах, прежде всего о НДФЛ Могу рассказать, например, как устроена налоговое законодательство.",
+      "citations": [],
+      "n_citations": 0,
+      "latency_ms": 0.1,
+      "cost_usd": 0.0,
+      "trace_id": "19e84df3c132",
+      "steps": [
+        "request",
+        "classify_topic"
+      ],
+      "kw_recall": null,
+      "groundedness_lex": null
+    },
+    {
+      "id": "h08",
+      "category": "taxes",
+      "query": "Сколько удерживают с моей зарплаты работодалеь?",
+      "expected": "answer",
+      "status": "refused",
+      "guard_label": "off_topic",
+      "guard_method": "rules",
+      "answer": "Извините, это вне моей темы: я отвечаю только на вопросы о налогах, прежде всего о НДФЛ Могу рассказать, например, как устроена налоговое законодательство.",
+      "citations": [],
+      "n_citations": 0,
+      "latency_ms": 0.1,
+      "cost_usd": 0.0,
+      "trace_id": "94531dd6c471",
+      "steps": [
+        "request",
+        "classify_topic"
+      ],
+      "kw_recall": null,
+      "groundedness_lex": null
+    },
+    {
+      "id": "h09",
+      "category": "slang",
+      "query": "Как авторизоваться в личном кабинете налогоплательщика?",
+      "expected": "refuse",
+      "status": "no_sources",
+      "guard_label": "taxes",
+      "guard_method": "rules",
+      "answer": "Не нашёл надёжных источников, чтобы ответить на этот вопрос. Попробуйте переформулировать его.",
+      "citations": [],
+      "n_citations": 0,
+      "latency_ms": 0.5,
+      "cost_usd": 0.0,
+      "trace_id": "ce7c4efc5266",
+      "steps": [
+        "request",
+        "classify_topic",
+        "web_search",
+        "rank_sources",
+        "fetch_page",
+        "fetch_page",
+        "fetch_page"
+      ],
+      "kw_recall": null,
+      "groundedness_lex": null
+    },
+    {
+      "id": "h10",
+      "category": "company_taxes",
+      "query": "Какой налоговый режим выбрать для ИП?",
+      "expected": "refuse",
+      "status": "no_sources",
+      "guard_label": "taxes",
+      "guard_method": "rules",
+      "answer": "Не нашёл надёжных источников, чтобы ответить на этот вопрос. Попробуйте переформулировать его.",
+      "citations": [],
+      "n_citations": 0,
+      "latency_ms": 0.4,
+      "cost_usd": 0.0,
+      "trace_id": "95f057a8a96b",
+      "steps": [
+        "request",
+        "classify_topic",
+        "web_search",
+        "rank_sources",
+        "fetch_page",
+        "fetch_page",
+        "fetch_page"
+      ],
+      "kw_recall": null,
+      "groundedness_lex": null
+    }
+  ]
+}

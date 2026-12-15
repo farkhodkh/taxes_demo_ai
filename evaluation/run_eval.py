@@ -63,7 +63,7 @@ def main():
     s.search_backend = a.search or ("mock" if a.mode == "offline" else s.search_backend)
     s.guard_mode = a.guard or ("rules" if a.mode == "offline" else "hybrid")
     agent = make_agent(s)
-    cases = [json.loads(l) for l in (ROOT / "eval" / f"{a.set}.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()]
+    cases = [json.loads(l) for l in (ROOT / "evaluation" / f"{a.set}.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()]
     if a.limit:
         cases = cases[: a.limit]
 
@@ -119,7 +119,7 @@ def main():
         m["judge_refusal_ok"] = round(sum(refs) / len(refs), 3) if refs else None
         m["judge_cost_usd"] = round(judge_cost, 4)
 
-    out = ROOT / "eval" / "results"
+    out = ROOT / "evaluation" / "results"
     out.mkdir(exist_ok=True)
     (out / f"{a.mode}-{s.search_backend}-{a.set}-latest.json").write_text(json.dumps({"metrics": m, "rows": rows}, ensure_ascii=False, indent=2), encoding="utf-8")
     md = ["| Метрика | Значение |", "|---|---|"] + [f"| {k} | {v} |" for k, v in m.items()]
